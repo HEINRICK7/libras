@@ -1,0 +1,23 @@
+{
+  "name": "libras-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicativo Electron para tradução automática em LIBRAS com React, Redux e Redux-Saga.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "yarn workspace @libras/desktop dev",
+    "build": "yarn workspace @libras/desktop build",
+    "lint": "yarn workspaces foreach run lint",
+    "typecheck": "yarn workspaces foreach run typecheck",
+    "test": "yarn workspaces foreach run test",
+    "trigger:dev": "npx trigger.dev@latest dev --skip-rules-install --skip-mcp-install"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=18.17",
+    "yarn": ">=1.22"
+  }
+}

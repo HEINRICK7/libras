@@ -1,0 +1,42 @@
+{
+  "name": "@libras/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main/index.js",
+  "type": "commonjs",
+  "description": "Aplicativo Electron para captura e transcrição de áudio com front-end React.",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development ELECTRON_MAIN_ENTRY=out/main/index.js ELECTRON_PRELOAD_ENTRY=out/preload/index.js electron-vite dev",
+    "build": "cross-env NODE_ENV=production electron-vite build",
+    "preview": "electron-vite preview",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --max-warnings=0",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.2.0",
+    "electron": "^29.1.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^8.1.2",
+    "redux": "^4.2.1",
+    "redux-saga": "^1.3.0",
+    "typed-redux-saga": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.10",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "@vitejs/plugin-react-swc": "^3.5.0",
+    "cross-env": "^7.0.3",
+    "electron-vite": "^2.0.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.33.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12",
+    "vitest": "^1.1.0"
+  }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VLibras - Captura e Transcrição</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (window.VLibras?.Widget) {
+            window.__VLibrasWidget = new window.VLibras.Widget('https://vlibras.gov.br/app');
+            console.log('[vlibras] Widget inicializado');
+          }
+        } catch (error) {
+          console.error('[vlibras] Não foi possível inicializar automaticamente o widget.', error);
+        }
+        
+        let buttonInterval = null;
+        let widgetInterval = null;
+        
+        // Força o ícone a sempre aparecer no canto inferior direito
+        const ensureButtonVisible = () => {
+          const button = document.querySelector('div[vw-access-button]');
+          if (button) {
+            const style = button.style;
+            style.setProperty('position', 'fixed', 'important');
+            style.setProperty('bottom', '20px', 'important');
+            style.setProperty('right', '20px', 'important');
+            style.setProperty('z-index', '999999', 'important');
+          }
+        };
+        
+        // Força o widget a sempre ficar aberto em overlay mode
+        const keepWidgetOpen = () => {
+          const vwDiv = document.querySelector('div[vw]');
+          if (vwDiv && document.body.classList.contains('overlay-mode')) {
+            // Força a classe enabled
+            vwDiv.classList.add('enabled');
+            vwDiv.classList.remove('disabled');
+          }
+        };
+        
+        // Remove botão "Pular"
+        const hideSkipButton = () => {
+          const wrapper = document.querySelector('div[vw-plugin-wrapper]');
+          if (wrapper) {
+            const buttons = wrapper.querySelectorAll('button');
+            buttons.forEach(btn => {
+              const text = btn.textContent || '';
+              if (text.includes('Pular') || text.includes('Skip')) {
+                btn.style.display = 'none';
+                btn.style.visibility = 'hidden';
+              }
+            });
+          }
+        };
+        
+        // Força o widget a aparecer no canto inferior direito
+        const forceWidgetPosition = () => {
+          const wrapper = document.querySelector('div[vw-plugin-wrapper]');
+          if (wrapper) {
+            const style = wrapper.style;
+            // Remove todos os estilos inline primeiro
+            style.cssText = '';
+            // Força POSIÇÃO INFERIOR DIREITA
+            style.setProperty('position', 'fixed', 'important');
+            style.setProperty('right', '20px', 'important');
+            style.setProperty('bottom', '80px', 'important');
+            style.setProperty('top', 'auto', 'important');
+            style.setProperty('left', 'auto', 'important');
+            style.setProperty('z-index', '999999', 'important');
+            style.setProperty('max-width', '500px', 'important');
+            style.setProperty('max-height', '600px', 'important');
+            style.setProperty('margin', '0', 'important');
+            style.setProperty('padding', '0', 'important');
+            style.setProperty('transform', 'none', 'important');
+            style.setProperty('inset', 'auto 20px 80px auto', 'important');
+            
+            // Remove botão "Pular"
+            hideSkipButton();
+            
+            // Força também todos os filhos
+            const children = wrapper.querySelectorAll('*');
+            children.forEach(child => {
+              child.style.transform = 'none';
+            });
+          }
+        };
+        
+        // Executa imediatamente
+        ensureButtonVisible();
+        forceWidgetPosition();
+        createClickThroughOverlay();
+        
+        // Executa a cada 500ms para manter posicionado
+        buttonInterval = setInterval(ensureButtonVisible, 500);
+        widgetInterval = setInterval(() => {
+          forceWidgetPosition();
+          hideSkipButton();
+          keepWidgetOpen();
+        }, 500);
+        
+        // Pausa quando a janela perde foco para economizar recursos
+        window.addEventListener('blur', () => {
+          if (buttonInterval) clearInterval(buttonInterval);
+          if (widgetInterval) clearInterval(widgetInterval);
+        });
+        
+        window.addEventListener('focus', () => {
+          ensureButtonVisible();
+          forceWidgetPosition();
+          hideSkipButton();
+          keepWidgetOpen();
+          buttonInterval = setInterval(ensureButtonVisible, 500);
+          widgetInterval = setInterval(() => {
+            forceWidgetPosition();
+            hideSkipButton();
+            keepWidgetOpen();
+          }, 500);
+        });
+        
+        // Limpa quando a página é descarregada
+        window.addEventListener('beforeunload', () => {
+          if (buttonInterval) clearInterval(buttonInterval);
+          if (widgetInterval) clearInterval(widgetInterval);
+        });
+      });
+    </script>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>
